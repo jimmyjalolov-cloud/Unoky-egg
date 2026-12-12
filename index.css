@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 255 255 255;
+  --ink-soft: rgba(255, 255, 255, 0.66);
+  --bg: 26 21 48;
+  --surface: 44 36 78;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --sheet: rgba(36, 29, 66, 0.92);
+  --track: rgba(255, 255, 255, 0.1);
+  /* Безопасные зоны: Telegram (устройство + собственная шапка) или браузер */
+  --safe-top: max(env(safe-area-inset-top), var(--tg-safe-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-bottom, 0px));
+  --tabbar-h: 68px;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ink: 43 33 84;
+  --ink-soft: rgba(43, 33, 84, 0.62);
+  --bg: 246 242 255;
+  --surface: 255 255 255;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --sheet: rgba(250, 247, 255, 0.94);
+  --track: rgba(43, 33, 84, 0.08);
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: Manrope, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+  }
+  .text-soft {
+    color: var(--ink-soft);
+  }
+  .num {
+    font-family: Unbounded, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn-candy {
+    @apply rounded-pill px-6 font-display text-[15px] font-semibold text-white;
+    min-height: 52px;
+    background: linear-gradient(135deg, #b8a4ff 0%, #ff8fb1 100%);
+    box-shadow: 0 12px 28px -12px rgba(255, 143, 177, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .btn-gold {
+    @apply rounded-pill px-6 font-display text-[15px] font-semibold;
+    min-height: 52px;
+    color: #5a3400;
+    background: linear-gradient(135deg, #ffd86b 0%, #ffb23f 100%);
+    box-shadow: 0 12px 28px -12px rgba(255, 178, 63, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .btn-ghost {
+    @apply glass rounded-pill px-5 font-display text-[14px] font-semibold;
+    min-height: 48px;
+  }
+  .shimmer {
+    background: linear-gradient(100deg, var(--track) 30%, var(--glass-strong) 50%, var(--track) 70%);
+    background-size: 300% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* ---------- Новогодний стиль: включается атрибутом data-season="newyear" на <html> ---------- */
+
+:root[data-season='newyear'] {
+  --bg: 16 22 52;
+  --surface: 30 40 86;
+  --sheet: rgba(22, 30, 70, 0.94);
+  --glass: rgba(220, 236, 255, 0.09);
+  --glass-strong: rgba(225, 240, 255, 0.16);
+  --glass-border: rgba(210, 232, 255, 0.22);
+}
+
+:root[data-season='newyear'][data-theme='light'] {
+  --bg: 236 245 255;
+  --surface: 255 255 255;
+  --sheet: rgba(246, 251, 255, 0.95);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.85);
+}
+
+:root[data-season='newyear'] body {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(110, 198, 255, 0.22), transparent 60%),
+    radial-gradient(80% 40% at 100% 0%, rgba(63, 207, 142, 0.16), transparent 70%),
+    rgb(var(--bg));
+  background-attachment: fixed;
+}
+
+:root[data-season='newyear'] .btn-candy {
+  background: linear-gradient(135deg, #ff5a6e 0%, #ff8fb1 55%, #ffb89a 100%);
+  box-shadow: 0 12px 28px -12px rgba(255, 90, 110, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(160, 20, 50, 0.25);
+}
+
+:root[data-season='newyear'] .shadow-candy {
+  box-shadow: 0 10px 30px -10px rgba(110, 198, 255, 0.45);
+}
+
+.ny-banner {
+  background: linear-gradient(90deg, #d93a50 0%, #ff5a6e 40%, #2fb57a 100%);
+  box-shadow: 0 8px 22px -10px rgba(217, 58, 80, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ny-bulb {
+  display: block;
+  width: 7px;
+  height: 9px;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 8px 2px currentColor;
+  animation: ny-blink 1.8s ease-in-out infinite;
+}
+
+.ny-twinkle {
+  animation: ny-blink 1.6s ease-in-out infinite;
+}
+
+/* §24 Сезонные украшения: снежинки, лепестки, листья */
+.season-fall {
+  animation: season-fall 9s linear infinite;
+  will-change: transform, top;
+}
+
+@keyframes season-fall {
+  0% { top: -8%; transform: translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translateX(14px) rotate(160deg); }
+  90% { opacity: 0.9; }
+  100% { top: 104%; transform: translateX(-10px) rotate(320deg); opacity: 0; }
+}
+
+@keyframes ny-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-bulb,
+  .ny-twinkle {
+    animation: none;
+  }
+}
+
+/* Одежда на 3D-модели: вещь прячется, когда её точка уходит за модель */
+.pet-hotspot { transition: opacity 0.25s; }
+.pet-hotspot:not([data-visible]) { opacity: 0; }
+
+/* Новогодние экраны: снег и мигающие лампочки гирлянды */
+@keyframes snowfall {
+  0% { transform: translate3d(0, -10px, 0); }
+  50% { transform: translate3d(12px, 50vh, 0); }
+  100% { transform: translate3d(-8px, 105vh, 0); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: .45; filter: brightness(.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="snowfall"], [style*="twinkle"] { animation: none !important; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes coin-bob { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-5px) rotate(8deg); } }
+
+/* Фон мини-игр: светлая тема — ярче, тёмная — приглушённо */
+.game-glow { opacity: 0.25; }
+.game-deco { opacity: 0.1; }
+:root[data-theme='light'] .game-glow { opacity: 0.6; }
+:root[data-theme='light'] .game-deco { opacity: 0.14; }
+
+/* §22 Приложение свёрнуто: все CSS-анимации на паузе */
+html.app-hidden *, html.app-hidden *::before, html.app-hidden *::after { animation-play-state: paused !important; }
+
+/* §18 Пульс кнопки (новые сообщения, подарок): CSS-кольцо вместо постоянного JS-цикла */
+.quick-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid rgb(255 111 156 / 0.85);
+  pointer-events: none;
+  animation: quick-pulse 1.4s ease-out infinite;
+}
+@keyframes quick-pulse {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.38); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .quick-pulse::after { animation: none; opacity: 0; } }
+
+/* §18 Облака в окне комнаты */
+.cloud-drift { animation: cloud-drift 18s ease-in-out infinite; }
+@keyframes cloud-drift {
+  0%, 100% { transform: translateX(0) scale(var(--cloud-scale, 1)); }
+  50% { transform: translateX(40px) scale(var(--cloud-scale, 1)); }
+}
